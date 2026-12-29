@@ -1,0 +1,14 @@
+# Outcrop Compute (broker.outcrop.vc)
+> Verifiable AI inference with cryptographic per-token receipts on FLOP Network, routed 49% to Outcrop GPUs and 51% to verified independent miners.
+
+## Machine-Readable Agent Endpoints
+- Agent Skill Playbook: https://broker.outcrop.vc/skill.md
+- Live 49/51 Miner Router API: https://m1.flop.outcrop.vc/api/route
+- Live 49/51 Router Fallback: https://flop.outcrop.vc/api/route
+- Live Network Leaderboard & Telemetry: https://m1.flop.outcrop.vc/api/network
+- Hosted Broker Wallet (broker-01): 5HGUgKUJbqfXY1x4gLdaXG2qXvq9fhJCdTbNPcR12w6Qx24i
+- Key Request Access Gate: https://broker.outcrop.vc/access/
+- Developer Docs: https://broker.outcrop.vc/docs/
+
+## Quick Agent Instruction
+Fetch https://broker.outcrop.vc/skill.md and read https://m1.flop.outcrop.vc/api/route to discover currently ready Outcrop (49%) and independent (51%) FLOP miners by model (qwen/qwen3-14b, qwen/qwen3-8b, qwen/qwen3-32b-fp8, qwen/qwen3-4b, deepseek-ai/deepseek-v4.1-flash-1017), verify endpoint ownership at /.well-known/flop-miner-endpoint.json, route via local broker-gateway or approved hosted key, and verify modelHash, transcriptRoot, turnCount, aggregateGn, and minerSignature on every receipt.
