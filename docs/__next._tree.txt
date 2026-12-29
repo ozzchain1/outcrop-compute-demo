@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/38z8n-llte6za.css","style"]
+:HL["/_next/static/chunks/0xxqytjfaf4sa.css","style"]
 :HL["/assets/brand/Outfit-Regular.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 :HL["/assets/brand/Outfit-Medium.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"docs","h":96,"c":"$Q2"}]]
-0:{"b":"RN57c6fTYPtFf92IFUIpU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"TYtV-zkh2ao0oMwFwWpsK","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
