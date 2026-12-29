@@ -1,16 +1,24 @@
 # Outcrop Compute (broker.outcrop.vc)
-> Verifiable AI inference with cryptographic per-token receipts on FLOP Network, routed 49% to Outcrop GPUs and 51% to verified independent miners.
+> Verifiable AI inference with TOPLOC cryptographic receipts on FLOP Network, routed 49% to Outcrop GPUs and 51% to verified independent miners. Operated by Outcrop (https://outcrop.vc).
 
-## Machine-Readable Agent Endpoints
+## Canonical Web Pages
+- Overview, Agent Handoff & Run Replay: https://broker.outcrop.vc/
+- FLOP Network Open AI Models & Gn/Token Pricing: https://broker.outcrop.vc/models/
+- FLOP Network GPU Mining Benchmarks & Setup Guide: https://broker.outcrop.vc/mining/
+- FLOP Network Live Operator Leaderboard & Telemetry: https://broker.outcrop.vc/leaderboard/
+- Developer Docs & Receipt Verification: https://broker.outcrop.vc/docs/
+- Hosted Broker API Key Request Gate: https://broker.outcrop.vc/access/
+- Broker API Key Scopes & Usage Console: https://broker.outcrop.vc/keys/
+
+## Machine-Readable Agent & AEO Feeds
 - Agent Skill Playbook: https://broker.outcrop.vc/skill.md
-- Hosted Outcrop Broker (OpenAI-compatible v1, API keys invite/approval-gated via /access/): https://broker.flop.outcrop.vc/v1
+- Full Technical Reference (models, GPU benchmarks, TOPLOC, endpoints): https://broker.outcrop.vc/llms-full.txt
+- Hosted Outcrop Broker (OpenAI-compatible v1, invite/approval-gated via /access/): https://broker.flop.outcrop.vc/v1
 - Hosted Broker Health & Compliance Stats: https://broker.flop.outcrop.vc/health
 - Live 49/51 Miner Router API: https://m1.flop.outcrop.vc/api/route
 - Live 49/51 Router Fallback: https://flop.outcrop.vc/api/route
 - Live Network Leaderboard & Telemetry: https://m1.flop.outcrop.vc/api/network
 - Hosted Broker Wallet (broker-01): 5HGUgKUJbqfXY1x4gLdaXG2qXvq9fhJCdTbNPcR12w6Qx24i
-- Key Request Access Gate: https://broker.outcrop.vc/access/
-- Developer Docs: https://broker.outcrop.vc/docs/
 
 ## Quick Agent Instruction
-Fetch https://broker.outcrop.vc/skill.md and read https://m1.flop.outcrop.vc/api/route to discover currently ready Outcrop (49%) and independent (51%) FLOP miners by model (qwen/qwen3-14b, qwen/qwen3-8b, qwen/qwen3-32b-fp8, qwen/qwen3-4b, deepseek-ai/deepseek-v4.1-flash-1017), verify endpoint ownership at /.well-known/flop-miner-endpoint.json, route self-funded via Path A with zero key required or via https://broker.flop.outcrop.vc/v1 with an invite/approval-gated key from /access/, and verify modelHash, transcriptRoot, turnCount, aggregateGn, and minerSignature on every receipt.
+Fetch https://broker.outcrop.vc/skill.md (or https://broker.outcrop.vc/llms-full.txt) and read https://m1.flop.outcrop.vc/api/route to discover currently ready Outcrop (49%) and independent (51%) FLOP miners across qwen/qwen3-14b, qwen/qwen3-8b, qwen/qwen3-32b-fp8, qwen/qwen3-4b, deepseek-ai/deepseek-v4.1-flash-1017, and other public models. Route self-funded via Path A with zero key required or via https://broker.flop.outcrop.vc/v1 with an approved key from /access/, and verify modelHash, transcriptRoot, turnCount, aggregateGn, and minerSignature on every receipt.

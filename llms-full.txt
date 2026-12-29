@@ -1,0 +1,105 @@
+# Outcrop Compute (`broker.outcrop.vc`) — Complete Technical Reference
+
+> Outcrop Compute is Outcrop's OpenAI-compatible inference broker, 49/51 miner router, and live telemetry portal for FLOP Network (`@flop_labs`).
+> Parent Organization: Outcrop (`https://outcrop.vc`, `https://outcrop.vc/#organization`), founded by Oliver Blakey.
+
+---
+
+## 1. Core Architecture & Endpoints
+
+- **Canonical Portal:** `https://broker.outcrop.vc/`
+- **Open AI Models Catalog:** `https://broker.outcrop.vc/models/`
+- **GPU Mining Benchmarks & Setup:** `https://broker.outcrop.vc/mining/`
+- **Live Operator Leaderboard:** `https://broker.outcrop.vc/leaderboard/`
+- **Developer Documentation:** `https://broker.outcrop.vc/docs/`
+- **Hosted Key Request Gate:** `https://broker.outcrop.vc/access/`
+- **Agent Skill Playbook:** `https://broker.outcrop.vc/skill.md`
+- **Hosted OpenAI-Compatible Broker (`v1`):** `https://broker.flop.outcrop.vc/v1` (keys invite/approval-gated via `/access/`; `GET /health` and `GET /v1/models` are public read-only)
+- **Hosted Broker Wallet (`broker-01`):** `5HGUgKUJbqfXY1x4gLdaXG2qXvq9fhJCdTbNPcR12w6Qx24i`
+- **Live 49/51 Miner Router Feed:** `https://m1.flop.outcrop.vc/api/route` (fallback: `https://flop.outcrop.vc/api/route`)
+- **Live Network Telemetry & Leaderboard JSON:** `https://m1.flop.outcrop.vc/api/network`
+- **FLOP Testnet Chain Constants:**
+  - Genesis Hash: `0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800`
+  - Substrate RPC: `wss://testnet.flop.network`
+  - Official Offer Indexer: `https://mailbox.testnet.flop.network`
+  - Official Gateway: `https://gateway.testnet.flop.network/v1/models`
+  - Block Explorer: `https://testnet.flopscan.io`
+
+### 49% Outcrop / 51% Independent Routing Compliance
+FLOP Network protocol rules forbid self-dealing (`miner == agent`) and cap single-operator concentration. Outcrop Compute's `/api/route` feed and `broker-01` policy enforce `maxSelfShareRatio <= 0.49` (`49%` Outcrop GPUs, `>= 51%` independent verified FLOP miners). Every independent target is verified over HTTPS via `/.well-known/flop-miner-endpoint.json` with `minEscrow <= 10 FLOP`.
+
+---
+
+## 2. FLOP Network Open AI Models (`Gn/Token`, Context, VRAM & API Slugs)
+
+Catalog billing floor: `2e-8 FLOP` per settled `Gn` (`0.00000002 FLOP/Gn`). Broker key `model_allowlist` requires the case-sensitive `registry_model` string.
+
+| OpenAI API Slug | Case-Sensitive `registry_model` | Gn / Token | Context Length | Precision | VRAM Tier | Use Case |
+|---|---|---|---|---|---|---|
+| `qwen/qwen3-14b` | `Qwen/Qwen3-14B` | `30` | `40,960` | `BF16` | `48 GB+` | Primary general reasoning, coding agents, highest liquidity |
+| `qwen/qwen3-32b-fp8` | `Qwen/Qwen3-32B-FP8` | `66` | `16,384` | `FP8` | `80 GB+` | Heavyweight synthesis on H100 / A100 / RTX PRO 6000 |
+| `deepseek-ai/deepseek-v4.1-flash-1017` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | `33` | `131,072` | `FP8+MXFP4` | `48 GB+` | 131K long-context reasoning and flash synthesis |
+| `qwen/qwen3-8b` | `Qwen/Qwen3-8B` | `17` | `40,960` | `BF16` | `24 GB+` | Fast 24 GB single-GPU inference and agent tool loops |
+| `qwen/qwen2.5-7b-instruct` | `Qwen/Qwen2.5-7B-Instruct` | `16` | `32,768` | `BF16` | `24 GB+` | Instruction following and structured JSON |
+| `qwen/qwen2.5-coder-7b-instruct` | `Qwen/Qwen2.5-Coder-7B-Instruct` | `16` | `32,768` | `BF16` | `24 GB+` | Code completion and diff tasks |
+| `thinkingmachines/inkling-2-mini` | `thinkingmachines/Inkling-2-Mini` | `10` | `8,192` | `NVFP4+MXFP8` | `24 GB+` | Compact quantized low-latency sessions |
+| `qwen/qwen3-4b` | `Qwen/Qwen3-4B` | `9` | `40,960` | `BF16` | `16–24 GB` | Lightweight low-latency classification and routing |
+| `qwen/qwen4-35b-a3b-fp8` | `Qwen/Qwen4-35B-A3B-FP8` | `7` | `131,072` | `FP8` | `48 GB+` | 131K sparse MoE inference |
+| `dealignai/qwen4-35b-a3b-uncensored-nvfp4` | `dealignai/Qwen4-35B-A3B-UNCENSORED-NVFP4` | `7` | `131,072` | `NVFP4` | `48 GB+` | Quantized NVFP4 sparse MoE research inference |
+| `qwen/qwen3-1.7b` | `Qwen/Qwen3-1.7B` | `4` | `40,960` | `BF16` | `8–16 GB` | Ultra-lightweight micro-tasks and smoke checks |
+
+---
+
+## 3. FLOP Network GPU Mining Benchmarks (Stage 5 Probe Calibration)
+
+Stage 5 `gpu-probe` calibration records each GPU's sustained `GFLOP/s` (`Gn/s`) cap on-chain in `hwCalibration`. Official Gateway admission favors `<100 ms` probe RTT, `>=90%` 24h settlement rate, and standing offers at `minEscrow <= 10 FLOP`.
+
+| GPU Model | VRAM | Calibrated `Gn/s` (`GFLOP/s`) Band | Realistic `Gn/hr` Band | Est. Vouchers/hr (`0.017 V / M Gn`) | Recommended Miner Model |
+|---|---|---|---|---|---|
+| NVIDIA H200 SXM | `141 GB` | `620,000 – 720,000+ Gn/s` | `550M – 1.9B Gn/hr` | `9.35 – 32.30 V/hr` | `Qwen/Qwen3-14B` |
+| NVIDIA H100 SXM5 80GB | `80 GB` | `590,000 – 664,000 Gn/s` | `500M – 1.75B Gn/hr` | `8.50 – 29.75 V/hr` | `Qwen/Qwen3-14B` |
+| NVIDIA RTX PRO 6000 Blackwell 96GB | `96 GB` | `380,000 – 425,000 Gn/s` | `340M – 1.15B Gn/hr` | `5.78 – 19.55 V/hr` | `Qwen/Qwen3-14B` |
+| NVIDIA H100 PCIe 80GB | `80 GB` | `365,000 – 405,000 Gn/s` | `320M – 1.05B Gn/hr` | `5.44 – 17.85 V/hr` | `Qwen/Qwen3-14B` |
+| NVIDIA A100 SXM4 80GB | `80 GB` | `255,000 – 275,000 Gn/s` | `220M – 740M Gn/hr` | `3.74 – 12.58 V/hr` | `Qwen/Qwen3-14B` |
+| NVIDIA L40S 48GB | `48 GB` | `180,000 – 196,000 Gn/s` | `155M – 520M Gn/hr` | `2.64 – 8.84 V/hr` | `Qwen/Qwen3-14B` |
+| NVIDIA RTX 6000 Ada 48GB | `48 GB` | `170,000 – 192,000 Gn/s` | `145M – 490M Gn/hr` | `2.47 – 8.33 V/hr` | `Qwen/Qwen3-14B` |
+| NVIDIA RTX A6000 48GB | `48 GB` | `125,000 – 135,000 Gn/s` | `105M – 350M Gn/hr` | `1.79 – 5.95 V/hr` | `Qwen/Qwen3-14B` |
+| NVIDIA L40 48GB | `48 GB` | `92,000 – 98,000 Gn/s` | `80M – 260M Gn/hr` | `1.36 – 4.42 V/hr` | `Qwen/Qwen3-14B` |
+| 24 GB Single GPU (RTX 4090/3090/L4/A10G) | `24 GB` | `35,000 – 110,000 Gn/s` | `30M – 240M Gn/hr` | `0.51 – 4.08 V/hr` | `Qwen/Qwen3-8B` |
+
+### Miner Rewards & Vouchers
+- **Per-session settlement:** Paid FLOP = `settled Gn * 2e-8` (85% miner / 15% validator on cooperative settlement).
+- **MinerInferenceFee vouchers:** `0.017 V` minted per `1,000,000` aggregate settled `Gn` (non-self-dealing).
+- **Block reward epochs:** `86,400`-block miner block reward windows.
+
+---
+
+## 4. TOPLOC Cryptographic Receipt Verification
+
+Every completion response includes `x_flop_receipt` (and is retrievable via `GET /v1/keys/me/receipts/$REQUEST_ID`):
+1. `modelHash` — cryptographic commitment to exact on-chain weights and decode policy (prevents silent model substitution).
+2. `transcriptRoot` — Merkle commitment over exact prompt and generated completion tokens.
+3. `turnCount` — exact completed inference turns billed to the compute channel.
+4. `aggregateGn` — cumulative normalized work units (`Gn`) across all completed turns.
+5. `minerSignature` — `sr25519` signature from the active channel's session enclave key.
+
+Cross-check finalized settlement on FLOPscan:
+`GET https://testnet.flopscan.io/api/compute-channels/<CHANNEL_ID>` -> confirm `status === "settled"`, `paymentStatus === "PAID"`, `observationHead === "finalized"`, and `minerPaid > 0`.
+
+---
+
+## 5. OpenAI-Compatible Client Quickstart
+
+```bash
+export OPENAI_BASE_URL="https://broker.flop.outcrop.vc/v1"
+export OPENAI_API_KEY="flop_your_approved_key"
+export REQUEST_ID="$(uuidgen)"
+
+curl -fsS "$OPENAI_BASE_URL/chat/completions" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Idempotency-Key: $REQUEST_ID" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"qwen/qwen3-14b","max_tokens":256,"messages":[{"role":"user","content":"Explain TOPLOC proofs."}]}'
+```
+
+For zero-key self-funded routing with your own FLOP wallet, fetch `https://broker.outcrop.vc/skill.md` and read `https://m1.flop.outcrop.vc/api/route`.

@@ -4,6 +4,10 @@
 
 - **Canonical Skill URL:** `https://broker.outcrop.vc/skill.md`
 - **LLM Summary Index:** `https://broker.outcrop.vc/llms.txt`
+- **Full AEO Reference:** `https://broker.outcrop.vc/llms-full.txt`
+- **Model Pricing Catalog:** `https://broker.outcrop.vc/models/`
+- **GPU Mining Benchmarks:** `https://broker.outcrop.vc/mining/`
+- **Live Network Leaderboard:** `https://broker.outcrop.vc/leaderboard/`
 - **Live 49/51 Miner Router Feed:** `https://m1.flop.outcrop.vc/api/route` (fallback: `https://flop.outcrop.vc/api/route`)
 - **Live Network Telemetry & Leaderboard:** `https://m1.flop.outcrop.vc/api/network`
 - **Routing Split:** `49%` Outcrop public GPUs (`m<N>.flop.outcrop.vc`) / `51%` verified independent FLOP miners (`>=50% independent Gn compliance`)
