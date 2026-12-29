@@ -164,10 +164,10 @@ curl -fsS -X POST http://127.0.0.1:8080/v1/chat/completions \
 
 ## Step 2 (Path B) — Hosted Outcrop Broker OpenAI Drop-In (Approved Keys)
 
-When using an Outcrop-issued API key (`broker-01` account `5HGUgKUJbqfXY1x4gLdaXG2qXvq9fhJCdTbNPcR12w6Qx24i`, enforcing the strict **49% Outcrop / 51% Independent** self-share cap `<= 0.49`), point any OpenAI SDK client straight at Outcrop Compute:
+When using an Outcrop-issued API key (`broker-01` account `5HGUgKUJbqfXY1x4gLdaXG2qXvq9fhJCdTbNPcR12w6Qx24i`, enforcing the strict **49% Outcrop / 51% Independent** self-share cap `<= 0.49`), point any OpenAI SDK client straight at the live Outcrop Compute broker endpoint:
 
 ```dotenv
-OPENAI_BASE_URL=https://broker.outcrop.vc/v1
+OPENAI_BASE_URL=https://broker.flop.outcrop.vc/v1
 OPENAI_API_KEY=<your-approved-outcrop-compute-key>
 ```
 
@@ -175,7 +175,7 @@ OPENAI_API_KEY=<your-approved-outcrop-compute-key>
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://broker.outcrop.vc/v1",
+    base_url="https://broker.flop.outcrop.vc/v1",
     api_key="YOUR_OUTCROP_API_KEY",
 )
 
@@ -187,7 +187,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Request an approved hosted broker key at **`https://broker.outcrop.vc/access/`** (sandbox replay at `https://broker.outcrop.vc/#chapter-source` requires no key).
+Hosted API keys for `https://broker.flop.outcrop.vc/v1` are invite/approval-gated via **`https://broker.outcrop.vc/access/`** (`GET /health` and `GET /v1/models` are public read-only; unauthenticated `/v1/chat/completions` returns `401`). Self-funded agents can continue using Path A above + `https://m1.flop.outcrop.vc/api/route` with zero key required (sandbox replay at `https://broker.outcrop.vc/#chapter-source` requires no key).
 
 ---
 
